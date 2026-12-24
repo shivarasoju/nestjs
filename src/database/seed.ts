@@ -138,4 +138,7 @@ console.log(`${relations.length} product-category relationships inserted`);
   }
 }
 
-seed();
+seed().catch((error) => {
+    console.error('Seeding failed:', error);
+    process.exitCode = 1;
+});

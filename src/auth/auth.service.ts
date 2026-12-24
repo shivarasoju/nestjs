@@ -13,46 +13,48 @@ export class AuthService {
   constructor(
     private usersService: UsersService,
     private jwtService: JwtService,
-  ) {}
+  ) { }
 
-  
-async register(registerData: {
-  name: string;
-  email: string;
-  password: string;
-  profile?: {
-    phone?: string;
-    address?: string;
-  };
-}) {
-  const existingUser = await this.usersService.findByEmail(
-    registerData.email,
-  );
 
-  if (existingUser) {
-    throw new ConflictException('Email already registered');
+  async register(registerData: {
+    name: string;
+    email: string;
+    password: string;
+    profile?: {
+      phone?: string;
+      address?: string;
+    };
+  }) {
+    const existingUser = await this.usersService.findByEmail(
+      registerData.email,
+    );
+
+    if (existingUser) {
+      throw new ConflictException('Email already registered');
+    }
+
+    const hashedPassword = await bcrypt.hash(
+      registerData.password,
+      10,
+    );
+
+    const user = await this.usersService.create({
+      name: registerData.name,
+      email: registerData.email,
+      password: hashedPassword,
+
+      profile: {
+        phone: registerData.profile?.phone,
+        address: registerData.profile?.address,
+      },
+    });
+
+    const { password: _, ...result } = user;
+
+    return result;
+
+
   }
-
-  const hashedPassword = await bcrypt.hash(
-    registerData.password,
-    10,
-  );
-
-  const user = await this.usersService.create({
-    name: registerData.name,
-    email: registerData.email,
-    password: hashedPassword,
-
-    profile: {
-      phone: registerData.profile?.phone,
-      address: registerData.profile?.address,
-    },
-  });
-
-  const { password, ...result } = user;
-
-  return result;
-}
 
 
   async login(loginData: { email: string; password: string }) {

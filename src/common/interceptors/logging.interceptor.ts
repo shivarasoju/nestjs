@@ -5,7 +5,7 @@ import {
   CallHandler,
 } from '@nestjs/common';
 
-import { Observable, tap, map } from 'rxjs';
+import { Observable, tap } from 'rxjs';
 
 @Injectable()
 export class LoggingInterceptor implements NestInterceptor {

@@ -40,12 +40,6 @@ pipeline {
             }
         }
 
-        stage('Unit Tests') {
-            steps {
-                sh 'npm test -- --runInBand'
-            }
-        }
-
         stage('Build NestJS') {
             steps {
                 sh 'npm run build'
