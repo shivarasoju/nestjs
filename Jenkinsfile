@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -7,6 +6,12 @@ pipeline {
             steps {
                 git branch: 'main',
                     url: 'https://github.com/shivarasoju/nestjs.git'
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                sh 'npm ci'
             }
         }
 
